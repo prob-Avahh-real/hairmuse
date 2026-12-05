@@ -176,6 +176,7 @@
       }
       renderResult(data);
       watchLink.href = "/watch";
+      if (window.HairMuse && window.HairMuse.onResult) window.HairMuse.onResult(data);
     } catch (err) {
       showError(`生成失败：${err.message}`);
     } finally {

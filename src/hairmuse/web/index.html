@@ -258,6 +258,7 @@
         <button type="button" class="btn-ghost" id="copy-md">复制完整方案</button>
         <button type="button" class="btn-ghost" id="print-btn">打印 / 存 PDF</button>
         <a class="btn-ghost" id="watch-session" href="/watch" target="_blank" rel="noopener">手表视图</a>
+        <button type="button" class="btn-ghost" id="mv-hint" hidden>↓ 下滑收起为小窗</button>
       </div>
     </div>
     <div id="card"></div>
@@ -269,6 +270,16 @@
   <p>不做医疗判断：成片脱发、发际线明显后移、头皮红肿瘙痒，请先看皮肤科。</p>
 </footer>
 
+<div id="mv-pull" aria-hidden="true">↓ 下滑收起为小窗</div>
+<div id="miniview" hidden role="dialog" aria-label="小窗视图">
+  <button type="button" class="mv-btn">
+    <span class="mv-title"><span class="mv-dot" aria-hidden="true"></span><span id="miniview-title"></span></span>
+    <span class="mv-text" id="miniview-text"></span>
+    <span class="mv-foot" id="miniview-foot"></span>
+  </button>
+</div>
+
 <script src="/app.js"></script>
+<script src="/miniview.js"></script>
 </body>
 </html>

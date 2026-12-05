@@ -26,6 +26,11 @@ def test_health_static_and_styles(monkeypatch):
         assert status == 200
         assert "HairMuse" in html
         assert "/app.js" in html
+        assert "/miniview.js" in html
+
+        status, mv_js = http_json(port, "GET", "/miniview.js")
+        assert status == 200
+        assert "下滑收起" in mv_js
 
         status, css = http_json(port, "GET", "/card.css")
         assert status == 200

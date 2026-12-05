@@ -28,6 +28,7 @@
 - 手表视图 `/watch`
 - 会话 trace、失败可观测（llm_unavailable / max_rounds / profile_incomplete）
 - 打包与静态资源验证（wheel + 独立 venv）
+- 移动端小窗（miniview）：下滑手势收起 → 小窗弹到右下角，点按展开；策略表驱动，仅触摸设备启用
 
 验收：
 

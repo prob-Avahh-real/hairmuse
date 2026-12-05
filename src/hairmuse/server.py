@@ -24,7 +24,7 @@ try:
 except importlib.metadata.PackageNotFoundError:  # pragma: no cover
     VERSION = "0+dev"
 
-STATIC_FILES = ("index.html", "app.js", "style.css", "watch.html")
+STATIC_FILES = ("index.html", "app.js", "style.css", "watch.html", "miniview.js")
 CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",
     ".js": "application/javascript; charset=utf-8",
