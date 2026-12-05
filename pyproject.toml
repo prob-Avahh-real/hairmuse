@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hairmuse"
+version = "0.1.0"
+description = "HairMuse 发型缪斯 — 为女性发型设计而生的 AI 发型参谋（DeepSeek · 零运行时依赖）"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "skat" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+hairmuse = "hairmuse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hairmuse = ["data/styles.json", "web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: 调用真实 LLM API（需要凭证）"]

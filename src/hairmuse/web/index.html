@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2ea">
+<title>HairMuse · 发型参谋</title>
+<link rel="stylesheet" href="/card.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">HairMuse<span>发型参谋</span></a>
+    <nav class="tabs" aria-label="模式">
+      <button type="button" class="tab is-active" data-tab="form" aria-selected="true">1 分钟自测</button>
+      <button type="button" class="tab" data-tab="chat" aria-selected="false">和缪斯聊</button>
+      <a class="watch-link" href="/watch" target="_blank" rel="noopener">手表视图 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+  <section id="tab-form">
+    <div class="intro">
+      <p class="eyebrow">FOR WOMEN · HAIR DESIGN</p>
+      <h1>先量四个数，<br>再谈剪什么。</h1>
+      <p class="intro-note">大多数“剪坏了”，不是选错风格，是说不清长度、层次和禁忌。这里先把你自己的比例和约束弄清楚，再给三个结构不同的方向，每个都附一张能直接给发型师看的沟通卡。</p>
+      <div class="intro-tags">
+        <span>不拍照</span><span>不上传</span><span>分数可复现</span><span>三个方向不同款</span>
+      </div>
+    </div>
+
+    <form id="consult-form" class="panel" novalidate>
+      <section class="step">
+        <div class="step-head"><span class="step-no">01</span><h2>量四个数</h2></div>
+        <p class="step-note">用软尺贴着皮肤量，单位厘米。差 0.5cm 不影响判断，比例才是关键。</p>
+        <div class="measure-grid">
+          <figure class="diagram">
+            <svg viewBox="0 0 240 190" role="img" aria-label="四个测量位置：额宽、脸宽、下颌宽、脸长">
+              <ellipse cx="120" cy="96" rx="54" ry="72" fill="none" stroke="var(--line)" stroke-width="2"/>
+              <path d="M66 62 Q120 38 174 62" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+              <line x1="66" y1="62" x2="174" y2="62" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="54" y1="96" x2="186" y2="96" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="72" y1="150" x2="168" y2="150" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="202" y1="26" x2="202" y2="166" stroke="var(--sage)" stroke-width="1.2"/>
+              <path d="M198 32 L202 24 L206 32 M198 160 L202 168 L206 160" fill="none" stroke="var(--sage)" stroke-width="1.2"/>
+              <text x="120" y="18" text-anchor="middle" class="svg-label">额宽</text>
+              <text x="120" y="90" text-anchor="middle" class="svg-label">脸宽（颧骨）</text>
+              <text x="120" y="146" text-anchor="middle" class="svg-label">下颌宽</text>
+              <text x="219" y="100" text-anchor="middle" class="svg-label">脸长</text>
+            </svg>
+          </figure>
+          <div class="measure-inputs">
+            <label class="field">
+              <span>脸长<small>发际线中点 → 下巴尖</small></span>
+              <span class="num-wrap"><input id="m-length" type="number" inputmode="decimal" step="0.1" min="10" max="32" placeholder="19.4"><em>cm</em></span>
+            </label>
+            <label class="field">
+              <span>脸宽<small>两侧颧骨最宽处</small></span>
+              <span class="num-wrap"><input id="m-width" type="number" inputmode="decimal" step="0.1" min="8" max="24" placeholder="14.2"><em>cm</em></span>
+            </label>
+            <label class="field">
+              <span>额宽<small>两侧额角</small></span>
+              <span class="num-wrap"><input id="m-forehead" type="number" inputmode="decimal" step="0.1" min="6" max="22" placeholder="13.1"><em>cm</em></span>
+            </label>
+            <label class="field">
+              <span>下颌宽<small>两侧下颌角</small></span>
+              <span class="num-wrap"><input id="m-jaw" type="number" inputmode="decimal" step="0.1" min="5" max="20" placeholder="11.4"><em>cm</em></span>
+            </label>
+            <label class="field field-wide">
+              <span>下颌角<small>可选，不确定就留空</small></span>
+              <span class="num-wrap"><input id="m-angle" type="number" inputmode="decimal" step="1" min="80" max="170" placeholder="116"><em>°</em></span>
+            </label>
+          </div>
+        </div>
+        <details class="fallback">
+          <summary>没有软尺？改为自测脸型</summary>
+          <p class="step-note">自测会标为「自测」，没有置信度；能用量测就尽量用量测。</p>
+          <div class="chip-set" id="face-shape-set">
+            <label class="chip-opt"><input type="radio" name="face_shape" value=""><span>不用，我填了测量</span></label>
+            <label class="chip-opt"><input type="radio" name="face_shape" value="oval"><span>鹅蛋脸</span></label>
+            <label class="chip-opt"><input type="radio" name="face_shape" value="round"><span>圆脸</span></label>
+            <label class="chip-opt"><input type="radio" name="face_shape" value="square"><span>方脸</span></label>
+            <label class="chip-opt"><input type="radio" name="face_shape" value="heart"><span>心形脸</span></label>
+            <label class="chip-opt"><input type="radio" name="face_shape" value="diamond"><span>菱形脸</span></label>
+            <label class="chip-opt"><input type="radio" name="face_shape" value="oblong"><span>长脸</span></label>
+          </div>
+        </details>
+      </section>
+
+      <section class="step">
+        <div class="step-head"><span class="step-no">02</span><h2>头发本身</h2></div>
+        <p class="step-note">同款发型在不同发质上完全是两回事，这三项决定「剪得出来」还是「剪完像没剪」。</p>
+
+        <div class="field-block">
+          <p class="label">发质</p>
+          <div class="chip-set">
+            <label class="chip-opt"><input type="radio" name="texture" value="straight" checked><span>直发</span></label>
+            <label class="chip-opt"><input type="radio" name="texture" value="wavy"><span>微卷 / 自然波浪</span></label>
+            <label class="chip-opt"><input type="radio" name="texture" value="curly"><span>自然卷 / 沙发</span></label>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <p class="label">发量</p>
+          <div class="chip-set">
+            <label class="chip-opt"><input type="radio" name="density" value="fine"><span>少 / 细软</span></label>
+            <label class="chip-opt"><input type="radio" name="density" value="medium" checked><span>中等</span></label>
+            <label class="chip-opt"><input type="radio" name="density" value="thick"><span>多 / 粗硬</span></label>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <p class="label">现在多长</p>
+          <div class="chip-set">
+            <label class="chip-opt"><input type="radio" name="hair_length" value="ear"><span>耳际</span></label>
+            <label class="chip-opt"><input type="radio" name="hair_length" value="jaw"><span>下颌</span></label>
+            <label class="chip-opt"><input type="radio" name="hair_length" value="shoulder" checked><span>肩部</span></label>
+            <label class="chip-opt"><input type="radio" name="hair_length" value="collarbone"><span>锁骨</span></label>
+            <label class="chip-opt"><input type="radio" name="hair_length" value="chest"><span>胸前</span></label>
+          </div>
+        </div>
+
+        <div class="range-row">
+          <div class="field-block">
+            <p class="label">能接受剪到多短</p>
+            <select id="min-length" class="select">
+              <option value="ear">耳际</option>
+              <option value="jaw" selected>下颌</option>
+              <option value="shoulder">肩部</option>
+              <option value="collarbone">锁骨</option>
+              <option value="chest">胸前</option>
+            </select>
+          </div>
+          <div class="field-block">
+            <p class="label">最多愿意留到</p>
+            <select id="max-length" class="select">
+              <option value="ear">耳际</option>
+              <option value="jaw">下颌</option>
+              <option value="shoulder">肩部</option>
+              <option value="collarbone" selected>锁骨</option>
+              <option value="chest">胸前</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-head"><span class="step-no">03</span><h2>你的约束</h2></div>
+        <p class="step-note">每天愿意花多少分钟，比「想要什么风格」更能决定方案能不能长期成立。</p>
+
+        <div class="minutes-row">
+          <div>
+            <p class="label">每天打理时间</p>
+            <p class="hint">含吹干，不含洗头</p>
+          </div>
+          <div class="minutes-control">
+            <input id="minutes" type="range" min="0" max="60" step="5" value="10" aria-label="每天打理分钟数">
+            <output id="minutes-out" for="minutes">10 分钟</output>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <p class="label">最想解决（可多选，最多 3 个）</p>
+          <div class="chip-set" id="goal-set">
+            <label class="chip-opt"><input type="checkbox" name="goals" value="显脸小" checked><span>显脸小</span></label>
+            <label class="chip-opt"><input type="checkbox" name="goals" value="拉长脸型"><span>拉长脸型</span></label>
+            <label class="chip-opt"><input type="checkbox" name="goals" value="减龄"><span>减龄</span></label>
+            <label class="chip-opt"><input type="checkbox" name="goals" value="好打理" checked><span>好打理</span></label>
+            <label class="chip-opt"><input type="checkbox" name="goals" value="修饰额头"><span>修饰额头</span></label>
+            <label class="chip-opt"><input type="checkbox" name="goals" value="增加蓬松"><span>增加蓬松</span></label>
+            <label class="chip-opt"><input type="checkbox" name="goals" value="显发量"><span>显发量</span></label>
+            <label class="chip-opt"><input type="checkbox" name="goals" value="职场专业"><span>职场专业</span></label>
+            <label class="chip-opt"><input type="checkbox" name="goals" value="温柔氛围"><span>温柔氛围</span></label>
+            <label class="chip-opt"><input type="checkbox" name="goals" value="个性"><span>个性</span></label>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <p class="label">主要场景</p>
+          <div class="chip-set" id="occasion-set">
+            <label class="chip-opt"><input type="checkbox" name="occasions" value="日常" checked><span>日常</span></label>
+            <label class="chip-opt"><input type="checkbox" name="occasions" value="职场" checked><span>职场</span></label>
+            <label class="chip-opt"><input type="checkbox" name="occasions" value="约会"><span>约会</span></label>
+            <label class="chip-opt"><input type="checkbox" name="occasions" value="婚礼"><span>婚礼</span></label>
+            <label class="chip-opt"><input type="checkbox" name="occasions" value="运动"><span>运动</span></label>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <p class="label">明确不要（可多选）</p>
+          <div class="chip-set" id="avoid-set">
+            <label class="chip-opt"><input type="checkbox" name="avoid" value="超短"><span>超短</span></label>
+            <label class="chip-opt"><input type="checkbox" name="avoid" value="厚重刘海"><span>厚重刘海</span></label>
+            <label class="chip-opt"><input type="checkbox" name="avoid" value="每天造型"><span>每天造型</span></label>
+            <label class="chip-opt"><input type="checkbox" name="avoid" value="烫发"><span>烫发</span></label>
+            <label class="chip-opt"><input type="checkbox" name="avoid" value="染发"><span>染发</span></label>
+            <label class="chip-opt"><input type="checkbox" name="avoid" value="高维护"><span>高维护</span></label>
+            <label class="chip-opt"><input type="checkbox" name="avoid" value="露额头"><span>露额头</span></label>
+            <label class="chip-opt"><input type="checkbox" name="avoid" value="贴头皮"><span>贴头皮</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-head"><span class="step-no">04</span><h2>头皮与历史</h2></div>
+        <div class="field-block">
+          <p class="label">头皮</p>
+          <div class="chip-set">
+            <label class="chip-opt"><input type="radio" name="scalp" value="oily"><span>偏油（一天就塌）</span></label>
+            <label class="chip-opt"><input type="radio" name="scalp" value="normal" checked><span>中性</span></label>
+            <label class="chip-opt"><input type="radio" name="scalp" value="dry"><span>偏干 / 敏感</span></label>
+          </div>
+        </div>
+        <div class="field-block">
+          <p class="label">做过（可多选）</p>
+          <div class="chip-set">
+            <label class="chip-opt"><input type="checkbox" name="chemical" value="perm"><span>烫</span></label>
+            <label class="chip-opt"><input type="checkbox" name="chemical" value="dye"><span>染</span></label>
+            <label class="chip-opt"><input type="checkbox" name="chemical" value="bleach"><span>漂</span></label>
+            <label class="chip-opt"><input type="checkbox" name="chemical" value="none" checked><span>都没做过</span></label>
+          </div>
+        </div>
+      </section>
+
+      <div class="submit-row">
+        <button type="submit" class="btn-primary" id="submit-btn">生成我的三个方向</button>
+        <button type="button" class="btn-ghost" id="sample-btn">先用示例数据看看</button>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section id="tab-chat" hidden>
+    <div class="intro intro-compact">
+      <p class="eyebrow">TALK TO MUSE</p>
+      <h1>说不清想要什么？<br>让她来问。</h1>
+      <p class="intro-note">缪斯会先问约束，再问审美；所有推荐来自同一套可复现的引擎。需要服务端配置 DeepSeek key，自测模式不需要。</p>
+    </div>
+    <div class="panel chat-panel">
+      <div class="chat-log" id="chat-log" aria-live="polite">
+        <div class="msg bot">先说说你现在最不满意的地方：太贴？太厚？还是每次剪完都不是想要的长度？也可以直接告诉我四个测量值。</div>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" autocomplete="off" placeholder="例如：细软发，圆脸，每天只有 10 分钟">
+        <button type="submit" class="btn-primary" id="chat-send">发送</button>
+      </form>
+      <p class="chat-hint" id="chat-hint">对话不会上传照片；只发送文字。</p>
+    </div>
+    <div id="chat-result"></div>
+  </section>
+
+  <section id="result" hidden aria-live="polite">
+    <div class="result-tools">
+      <p id="result-kicker">你的方案</p>
+      <div class="tool-buttons">
+        <button type="button" class="btn-ghost" id="copy-md">复制完整方案</button>
+        <button type="button" class="btn-ghost" id="print-btn">打印 / 存 PDF</button>
+        <a class="btn-ghost" id="watch-session" href="/watch" target="_blank" rel="noopener">手表视图</a>
+      </div>
+    </div>
+    <div id="card"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>HairMuse 把「脸型比例 + 发质发量 + 时间预算 + 明确禁忌」编码成可解释的规则，所有分数可复现。</p>
+  <p>不做医疗判断：成片脱发、发际线明显后移、头皮红肿瘙痒，请先看皮肤科。</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

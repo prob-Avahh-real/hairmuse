@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f2ea">
+<title>HairMuse · 手表</title>
+<link rel="stylesheet" href="/card.css">
+<style>
+  html,body{height:100%}
+  body{display:grid;place-items:center;padding:8px}
+  .watch-shell{width:min(260px,100%);border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card)}
+  .watch-foot{padding:0 12px 12px;text-align:center}
+  .watch-foot a{font-size:10px;color:var(--muted);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="watch-shell">
+{{WATCH_BODY}}
+<div class="watch-foot"><a href="/">在手机上查看完整方案 →</a></div>
+</div>
+</body>
+</html>
