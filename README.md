@@ -121,8 +121,8 @@ Top3 规则：主方案固定为最高分**剪发**；其余按分数补不同 f
 
 ## 实测记录
 
-- `pytest`：**66 passed**（脸型原型/混合判定、硬约束、确定性、多样化、工具失败、空回复、HTTP 全链路）。
-- 真实 DeepSeek 工具链：对话 → `update_profile` → `recommend` → 卡片渲染，回复中的 89/86/84 与引擎结果一致。
+- `pytest`：**67 passed**（脸型原型/混合判定、硬约束、确定性、多样化、工具失败、空回复、HTTP 全链路）。
+- 真实 DeepSeek 工具链：对话 → `update_profile` ×4 → `recommend` → `finish`，回复中的 92/92/90 与引擎结果一致，卡片自动渲染。
 - 视口：1200 / 390 / 280 宽，`scrollWidth == innerWidth`，无横向溢出；手表视图 280×320。
 - 打包：`pip wheel` 后在独立 venv 安装，`serve` 与静态资源见 `docs/ARCHITECTURE.md` 的验收记录。
 
@@ -137,4 +137,4 @@ Top3 规则：主方案固定为最高分**剪发**；其余按分数补不同 f
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：领域模型、工具契约、失败模式、扩展步骤
 - [MILESTONES.md](MILESTONES.md)：M0/M1 已完成，M2/M3 明确
-- [docs/DELIVERY.md](docs/DELIVERY.md)：本次交付说明（md/docx/pdf 同源）
+- [docs/HairMuse-交付说明.pdf](docs/HairMuse-交付说明.pdf) / [.docx](docs/HairMuse-交付说明.docx) / [源 Markdown](docs/DELIVERY.md)：本次交付说明（三格式同源）

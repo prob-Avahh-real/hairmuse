@@ -410,9 +410,16 @@ class ConsultAgent:
         return quick_copy(session.profile, session.result)
 
 
-def quick_consult(payload: dict[str, Any], catalog: list[dict[str, Any]] | None = None) -> ConsultResult:
-    """无 LLM 的表单路径：一次算完，和 agent 走同一套引擎。"""
-    profile = build_profile({k: v for k, v in payload.items() if v not in (None, "", [])})
+def quick_consult(payload: dict[str, Any] | Profile, catalog: list[dict[str, Any]] | None = None) -> ConsultResult:
+    """无 LLM 的表单路径：一次算完，和 agent 走同一套引擎。
+
+    接受 dict（Web/CLI 表单）或已构造的 Profile（CLI 内部），避免把派生字段
+    （如 face_source）再喂回校验器。
+    """
+    if isinstance(payload, Profile):
+        profile = payload
+    else:
+        profile = build_profile({k: v for k, v in payload.items() if v not in (None, "", [])})
     result = recommend(profile, catalog=catalog)
     result.llm_copy = quick_copy(profile, result)
     return result

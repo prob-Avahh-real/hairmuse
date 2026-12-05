@@ -72,7 +72,7 @@ def _ask_choice(prompt: str, options: list[tuple[str, str]], default_key: str) -
 
 
 def _ask_multi(prompt: str, options: list[tuple[str, str]], default_keys: list[str]) -> list[str]:
-    print(prompt + "（逗号分隔序号，可多选）")
+    print(prompt + "（逗号分隔序号，可多选；0 = 都不要）")
     for idx, (key, label) in enumerate(options, 1):
         print(f"  {idx}) {label}")
     default_idx = ",".join(str([k for k, _ in options].index(k) + 1) for k in default_keys)
@@ -213,7 +213,7 @@ def cmd_quick(args: argparse.Namespace) -> int:
         occasions=occasions,
         avoid=avoid,
     )
-    result = quick_consult(profile.summary())
+    result = quick_consult(profile)
     _print_result(result)
     html_path, md_path = _save(result, args.out)
     print(f"\n完整卡片：{html_path}\nMarkdown：{md_path}")

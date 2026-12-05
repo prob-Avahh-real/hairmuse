@@ -169,3 +169,15 @@ def test_quick_copy_names_all_three():
     text = quick_copy(result.profile, result)
     for match in result.matches:
         assert match.name in text
+
+
+def test_quick_consult_accepts_profile_object():
+    """CLI 传 Profile 对象时不能把派生字段 face_source 再喂回校验器。"""
+    from hairmuse.core.agent import DEMO_PAYLOAD, quick_consult
+    from hairmuse.core.profile import build_profile
+
+    profile = build_profile(DEMO_PAYLOAD)
+    from_dict = quick_consult(DEMO_PAYLOAD)
+    from_profile = quick_consult(profile)
+    assert [m.id for m in from_dict.matches] == [m.id for m in from_profile.matches]
+    assert from_profile.profile.face_source == "measured"
