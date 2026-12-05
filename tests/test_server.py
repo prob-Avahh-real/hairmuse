@@ -7,7 +7,14 @@ from hairmuse.core.llm import LLMError
 from helpers import DEMO_PAYLOAD, FakeLLM, http_json, running_server, tool_call, tool_calls
 
 
-def test_health_static_and_styles():
+def test_health_static_and_styles(monkeypatch):
+    import hairmuse.server as server_module
+    from hairmuse.core.types import LLMError
+
+    def no_key():
+        raise LLMError("api_key 缺失")
+
+    monkeypatch.setattr(server_module, "resolve_api_key", no_key)
     with running_server() as port:
         status, data = http_json(port, "GET", "/api/health")
         assert status == 200
@@ -27,6 +34,16 @@ def test_health_static_and_styles():
         status, data = http_json(port, "GET", "/api/styles")
         assert status == 200
         assert len(data["styles"]) >= 24
+
+
+def test_health_reports_configured_key(monkeypatch):
+    import hairmuse.server as server_module
+
+    monkeypatch.setattr(server_module, "resolve_api_key", lambda: "test-key")
+    with running_server() as port:
+        status, data = http_json(port, "GET", "/api/health")
+        assert status == 200
+        assert data["llm_configured"] is True
 
 
 def test_quick_endpoint_returns_card_and_markdown():

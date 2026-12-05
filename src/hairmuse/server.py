@@ -16,7 +16,7 @@ from urllib.parse import urlparse
 from .core.agent import ConsultAgent, ConsultSession, quick_consult
 from .core.card import render_card_html, render_markdown, render_watch_html
 from .core.knowledge import search, styles as all_styles
-from .core.llm import DEFAULT_MODEL, LLM
+from .core.llm import DEFAULT_MODEL, LLM, resolve_api_key
 from .core.types import HairMuseError, LLMError
 
 try:
@@ -58,13 +58,17 @@ class HairMuseApp:
         return self._llm, ""
 
     def health(self) -> dict[str, Any]:
-        ready = bool(self._llm)
+        try:
+            resolve_api_key()
+            configured = True
+        except LLMError:
+            configured = False
         return {
             "ok": True,
             "service": "hairmuse",
             "version": VERSION,
             "model": DEFAULT_MODEL,
-            "llm_configured": ready,
+            "llm_configured": configured,
             "styles": len(all_styles()),
         }
 
