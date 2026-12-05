@@ -181,3 +181,17 @@ def test_quick_consult_accepts_profile_object():
     from_profile = quick_consult(profile)
     assert [m.id for m in from_dict.matches] == [m.id for m in from_profile.matches]
     assert from_profile.profile.face_source == "measured"
+
+
+def test_profile_summary_round_trips():
+    """demo --json 导出的 profile 应能直接再导入（含 face_source 派生字段）。"""
+    from hairmuse.core.agent import DEMO_PAYLOAD, quick_consult
+    from hairmuse.core.profile import build_profile
+
+    result = quick_consult(DEMO_PAYLOAD)
+    rebuilt = build_profile(result.profile.summary())
+    assert rebuilt.face_shape == result.profile.face_shape
+    assert rebuilt.face_source == "measured"
+    assert rebuilt.measurements is not None
+    again = quick_consult(rebuilt)
+    assert [m.id for m in again.matches] == [m.id for m in result.matches]

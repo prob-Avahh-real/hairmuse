@@ -113,6 +113,11 @@ def apply_patch(profile: Profile, patch: dict[str, Any]) -> list[str]:
             staged.face_source = "self_report"
             accepted.append(field_name)
             continue
+        if field_name == "face_source":
+            # 允许 profile.summary() 的往返导入；它是派生字段，只接受两个合法值。
+            staged.face_source = _one_of(value, "face_source", ("measured", "self_report"))
+            accepted.append(field_name)
+            continue
         if field_name == "face":
             # 兼容 agent 的语义化写法：{"mode": "self_report", "shape": "round"}
             if isinstance(value, dict) and value.get("mode") == "self_report":

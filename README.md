@@ -121,7 +121,7 @@ Top3 规则：主方案固定为最高分**剪发**；其余按分数补不同 f
 
 ## 实测记录
 
-- `pytest`：**68 passed**（脸型原型/混合判定、硬约束、确定性、多样化、工具失败、空回复、HTTP 全链路）。
+- `pytest`：**69 passed**（脸型原型/混合判定、硬约束、确定性、多样化、工具失败、空回复、HTTP 全链路、画像往返）。
 - 真实 DeepSeek 工具链：对话 → `update_profile` ×4 → `recommend` → `finish`，回复中的 92/92/90 与引擎结果一致，卡片自动渲染。
 - 视口：1200 / 390 / 280 宽，`scrollWidth == innerWidth`，无横向溢出；手表视图 280×320。
 - 打包：`pip wheel` 后在独立 venv 安装，`serve` 与静态资源见 `docs/ARCHITECTURE.md` 的验收记录。
